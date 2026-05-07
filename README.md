@@ -1,4 +1,4 @@
-# godaddy-cname
+# GoDaddy CNAME (subdomain) manager
 
 Manage GoDaddy CNAME DNS records from the terminal — written in Go.
 
@@ -8,7 +8,7 @@ A port of [tui-godaddy-cname](https://github.com/doohinkus/tui-godaddy) from Bub
 
 ```bash
 git clone <url>
-cd godaddy-cname
+cd godaddy-cname-go-app
 cp .example.env .env
 # edit .env with your GoDaddy API credentials
 make run
@@ -25,11 +25,11 @@ go build -o godaddy-cname ./cmd/godaddy-cname
 
 Set these via environment variables or a `.env` file:
 
-| Variable | Description | Default |
-|---|---|---|
-| `GODADDY_API_KEY` | GoDaddy API key | — |
-| `GODADDY_API_SECRET` | GoDaddy API secret | — |
-| `GODADDY_BASE_URL` | API base URL | `https://api.godaddy.com` |
+| Variable             | Description        | Default                   |
+| -------------------- | ------------------ | ------------------------- |
+| `GODADDY_API_KEY`    | GoDaddy API key    | —                         |
+| `GODADDY_API_SECRET` | GoDaddy API secret | —                         |
+| `GODADDY_BASE_URL`   | API base URL       | `https://api.godaddy.com` |
 
 Get credentials at: https://developer.godaddy.com/keys
 
@@ -47,32 +47,35 @@ Get credentials at: https://developer.godaddy.com/keys
 ## Project structure
 
 ```
-├── cmd/godaddy-cname/main.go    # entry point (tiny)
+├── cmd/
+│   └── godaddy-cname/main.go    # entry point (5 lines)
 ├── internal/
 │   ├── api/
 │   │   ├── client.go            # GoDaddy HTTP client
 │   │   └── types.go             # DNSRecord, Domain, APIError
 │   ├── app/
-│   │   └── app.go               # orchestration, CRUD handlers
+│   │   └── app.go               # orchestration, main loop, CRUD
 │   ├── config/
 │   │   └── config.go            # .env parser, env vars
 │   └── ui/
-│       └── ui.go                # terminal prompts, display, colors
-├── .example.env
+│       └── ui.go                # prompts, table, colors
+├── .example.env                  # credentials template
+├── .gitignore
 ├── go.mod
-└── Makefile
+├── Makefile
+└── README.md
 ```
 
 ## How it works
 
 Uses the [GoDaddy REST API](https://developer.godaddy.com/doc/endpoint/domains) via Go's `net/http` with `encoding/json` — zero external dependencies.
 
-| Operation | Method | Endpoint |
-|---|---|---|
-| List domains | GET | `/v1/domains` |
-| Get CNAME records | GET | `/v1/domains/{domain}/records/CNAME` |
-| Add/update record | PATCH | `/v1/domains/{domain}/records` |
-| Delete record | GET + PUT | GET all CNAMEs, filter, PUT replacement |
+| Operation         | Method    | Endpoint                                |
+| ----------------- | --------- | --------------------------------------- |
+| List domains      | GET       | `/v1/domains`                           |
+| Get CNAME records | GET       | `/v1/domains/{domain}/records/CNAME`    |
+| Add/update record | PATCH     | `/v1/domains/{domain}/records`          |
+| Delete record     | GET + PUT | GET all CNAMEs, filter, PUT replacement |
 
 ## Requirements
 
