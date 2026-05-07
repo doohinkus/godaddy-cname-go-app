@@ -1,17 +1,17 @@
-package main
+package config
 
 import (
 	"os"
 	"strings"
 )
 
-type config struct {
-	apiKey    string
-	apiSecret string
-	baseURL   string
+type Config struct {
+	APIKey    string
+	APISecret string
+	BaseURL   string
 }
 
-func loadEnv() {
+func LoadEnv() {
 	data, err := os.ReadFile(".env")
 	if err != nil {
 		return
@@ -33,11 +33,11 @@ func loadEnv() {
 	}
 }
 
-func loadConfig() config {
-	return config{
-		apiKey:    getEnv("GODADDY_API_KEY", ""),
-		apiSecret: getEnv("GODADDY_API_SECRET", ""),
-		baseURL:   getEnv("GODADDY_BASE_URL", "https://api.godaddy.com"),
+func Load() Config {
+	return Config{
+		APIKey:    getEnv("GODADDY_API_KEY", ""),
+		APISecret: getEnv("GODADDY_API_SECRET", ""),
+		BaseURL:   getEnv("GODADDY_BASE_URL", "https://api.godaddy.com"),
 	}
 }
 

@@ -1,4 +1,4 @@
-package main
+package api
 
 type DNSRecord struct {
 	Data     string `json:"data"`

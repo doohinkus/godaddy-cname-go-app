@@ -17,7 +17,7 @@ make run
 Or build manually:
 
 ```bash
-go build -o godaddy-cname .
+go build -o godaddy-cname ./cmd/godaddy-cname
 ./godaddy-cname
 ```
 
@@ -44,9 +44,28 @@ Get credentials at: https://developer.godaddy.com/keys
 - Delete records — confirmation prompt, GET+PUT filter removal
 - API errors displayed inline with full GoDaddy error messages
 
+## Project structure
+
+```
+├── cmd/godaddy-cname/main.go    # entry point (tiny)
+├── internal/
+│   ├── api/
+│   │   ├── client.go            # GoDaddy HTTP client
+│   │   └── types.go             # DNSRecord, Domain, APIError
+│   ├── app/
+│   │   └── app.go               # orchestration, CRUD handlers
+│   ├── config/
+│   │   └── config.go            # .env parser, env vars
+│   └── ui/
+│       └── ui.go                # terminal prompts, display, colors
+├── .example.env
+├── go.mod
+└── Makefile
+```
+
 ## How it works
 
-Uses the [GoDaddy REST API](https://developer.godaddy.com/doc/endpoint/domains) via Go's `net/http` with no external dependencies.
+Uses the [GoDaddy REST API](https://developer.godaddy.com/doc/endpoint/domains) via Go's `net/http` with `encoding/json` — zero external dependencies.
 
 | Operation | Method | Endpoint |
 |---|---|---|
